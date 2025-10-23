@@ -1,6 +1,6 @@
 # Task Automation API with ML-Powered Scheduling
 
-A production-ready FastAPI application that provides intelligent task management with machine learning-powered scheduling optimization.
+A production-ready full-stack application that provides intelligent task management with machine learning-powered scheduling optimization, featuring a modern React frontend and FastAPI backend.
 
 ## Features
 
@@ -8,12 +8,14 @@ A production-ready FastAPI application that provides intelligent task management
 - **Task Management** - Full CRUD operations with filtering and pagination
 - **Task Execution Tracking** - Track task start/completion times and durations
 - **ML-Powered Scheduling** - RandomForest model predicts task durations and optimizes schedules
-- **Analytics Dashboard** - Completion rates, duration accuracy, productivity trends
+- **Analytics Dashboard** - Visual charts for completion rates, duration accuracy, productivity trends
 - **Background Jobs** - Automated daily schedule generation and weekly model retraining
+- **Modern UI** - Responsive React frontend with Chakra UI
 - **Production-Ready** - PostgreSQL database, async operations, comprehensive validation
 
 ## Tech Stack
 
+### Backend
 - **FastAPI 0.109** - Modern async web framework
 - **PostgreSQL** - Production database with async support (asyncpg)
 - **SQLAlchemy 2.0** - Async ORM with type hints
@@ -21,6 +23,15 @@ A production-ready FastAPI application that provides intelligent task management
 - **JWT** - Secure authentication with bcrypt password hashing
 - **APScheduler** - Background job scheduling
 - **Pydantic** - Request/response validation
+
+### Frontend
+- **React 18** - Modern UI library with TypeScript
+- **Vite** - Fast development server and build tool
+- **Chakra UI** - Accessible component library
+- **React Router** - Client-side routing
+- **React Query** - Server state management with caching
+- **Zustand** - Global state management
+- **Recharts** - Data visualization
 
 ## Quick Start
 
@@ -58,16 +69,30 @@ This creates:
 - Email: `alice@example.com` | Password: `password123`
 - Email: `bob@example.com` | Password: `password123`
 
-### 4. Run the API
+### 4. Run the Application
 
+The application consists of two parts: backend API and frontend UI.
+
+#### Backend API (Port 8000)
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port 5000 --reload
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-Access the API:
-- **Interactive Docs**: http://localhost:5000/docs
-- **ReDoc**: http://localhost:5000/redoc
-- **Root**: http://localhost:5000
+#### Frontend UI (Port 5000)
+```bash
+cd client
+npm install  # First time only
+npm run dev
+```
+
+**Access the application:**
+- **Frontend UI**: http://localhost:5000 (main application)
+- **Backend API Docs**: http://localhost:8000/docs
+- **ReDoc**: http://localhost:8000/redoc
+
+**Login with test account:**
+- Email: `alice@example.com`
+- Password: `password123`
 
 ## API Documentation
 

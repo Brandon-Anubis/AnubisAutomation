@@ -4,6 +4,7 @@ import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { Dashboard } from './pages/Dashboard';
 import { Tasks } from './pages/Tasks';
+import { TaskDetails } from './pages/TaskDetails';
 import { Analytics } from './pages/Analytics';
 import { AppShell } from './components/AppShell';
 
@@ -23,6 +24,7 @@ function App() {
         >
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="tasks" element={<Tasks />} />
+          <Route path="tasks/:id" element={<TaskDetails />} />
           <Route path="analytics" element={<Analytics />} />
           <Route index element={<Navigate to="dashboard" replace />} />
         </Route>

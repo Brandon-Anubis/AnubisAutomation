@@ -248,6 +248,13 @@ export const Tasks = () => {
                     <Td>{task.estimated_duration ? `${task.estimated_duration} min` : '-'}</Td>
                     <Td>
                       <HStack spacing={2}>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => navigate(`/app/tasks/${task.id}`)}
+                        >
+                          View
+                        </Button>
                         <IconButton
                           aria-label="Edit task"
                           icon={<EditIcon />}
