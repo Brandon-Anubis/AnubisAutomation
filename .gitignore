@@ -24,3 +24,8 @@ htmlcov/
 models/*.pkl
 models/*.joblib
 alembic.ini
+
+client/node_modules/
+client/dist/
+client/.vite/
+client/package-lock.json
