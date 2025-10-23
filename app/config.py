@@ -11,6 +11,16 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = True
+    
+    @property
+    def async_database_url(self) -> str:
+        """Convert DATABASE_URL to async format for asyncpg."""
+        if self.DATABASE_URL.startswith("postgresql://"):
+            url = self.DATABASE_URL.replace("postgresql://", "postgresql+asyncpg://", 1)
+            if "sslmode=" in url:
+                url = url.replace("sslmode=", "ssl=")
+            return url
+        return self.DATABASE_URL
 
 
 settings = Settings()
