@@ -5,7 +5,10 @@ from app.routers import auth, tasks, analytics, ml
 from app.db.session import engine
 from app.db.base import Base
 from app.models import user, task, task_execution
-from app.scheduler import start_scheduler, stop_scheduler
+from app.scheduler import start_scheduler, stop_scheduler, generate_daily_schedules
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -13,6 +16,8 @@ async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     start_scheduler()
+    logger.info("Generating initial schedules on startup...")
+    await generate_daily_schedules()
     yield
     stop_scheduler()
     await engine.dispose()

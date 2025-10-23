@@ -157,10 +157,6 @@ def start_scheduler():
     
     scheduler.start()
     logger.info("Background scheduler started")
-    
-    logger.info("Generating initial schedules on startup...")
-    import asyncio
-    asyncio.create_task(generate_daily_schedules())
 
 
 def stop_scheduler():
