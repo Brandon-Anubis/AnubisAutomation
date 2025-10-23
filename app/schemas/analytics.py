@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Dict
 
 
@@ -29,6 +29,8 @@ class PriorityDistribution(BaseModel):
 
 
 class ScheduleOptimization(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+    
     optimized_tasks: list
     total_predicted_duration: float
     expected_completion_count: int

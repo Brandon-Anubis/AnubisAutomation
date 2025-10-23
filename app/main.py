@@ -5,13 +5,16 @@ from app.routers import auth, tasks, analytics, ml
 from app.db.session import engine
 from app.db.base import Base
 from app.models import user, task, task_execution
+from app.scheduler import start_scheduler, stop_scheduler
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+    start_scheduler()
     yield
+    stop_scheduler()
     await engine.dispose()
 
 
