@@ -65,7 +65,7 @@ async def list_tasks(
     
     return TaskList(
         tasks=tasks,
-        total_count=total_count,
+        total=total_count,
         page=page,
         per_page=per_page
     )

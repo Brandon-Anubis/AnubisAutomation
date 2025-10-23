@@ -147,7 +147,7 @@ curl -X POST http://localhost:5000/api/v1/tasks \
 #### List Tasks (with filters)
 ```bash
 # All tasks
-curl -X GET http://localhost:5000/api/v1/tasks \
+curl -X GET http://localhost:8000/api/v1/tasks \
   -H "Authorization: Bearer YOUR_TOKEN"
 
 # Filter by status

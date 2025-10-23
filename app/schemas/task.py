@@ -38,7 +38,7 @@ class Task(TaskBase):
 
 class TaskList(BaseModel):
     tasks: list[Task]
-    total_count: int
+    total: int
     page: int
     per_page: int
 
